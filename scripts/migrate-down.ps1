@@ -1,1 +1,0 @@
-docker run --rm --network personalfinance_ts_default -v "${PWD}/migrations:/migrations" migrate/migrate -path=/migrations -database "postgres://postgres:postgres@personalfinance-postgres:5432/personalfinance?sslmode=disable" down 1
