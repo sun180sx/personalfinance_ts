@@ -17,7 +17,7 @@ func NewAccountService() *AccountService {
 	}
 }
 
-func (a *AccountService) Create(name string, balance int64) (model.Account, error) {
+func (a *AccountService) Create(name string, balance float64) (model.Account, error) {
 	name = strings.TrimSpace(name)
 
 	if name == "" {
