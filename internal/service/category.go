@@ -57,23 +57,16 @@ func (c *CategoryService) GetByID(id int64) (model.Category, error) {
 	return model.Category{}, errors.New("такой категории нет")
 }
 
-func (c *CategoryService) Update(id int64, name string, types string) error {
+func (c *CategoryService) Update(id int64, name string) error {
 	name = strings.TrimSpace(name)
-
-	types = strings.ToLower(strings.TrimSpace(types))
 
 	if name == "" {
 		return errors.New("имя категории не может быть пустым")
 	}
 
-	if types != "income" && types != "expense" {
-		return errors.New("такого типа категории не может быть")
-	}
-
 	for i := range c.categories {
 		if c.categories[i].ID == id {
 			c.categories[i].Name = name
-			c.categories[i].Type = types
 
 			return nil
 		}
