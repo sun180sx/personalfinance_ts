@@ -80,3 +80,33 @@ func (a *AccountService) Delete(id int64) error {
 	}
 	return errors.New("счет не найден")
 }
+
+func (a *AccountService) Deposit(id int64, amount int64) error {
+	if amount <= 0 {
+		return errors.New("сумма пополнения должна быть больше 0")
+	}
+	for i := range a.accounts {
+		if a.accounts[i].ID == id {
+			a.accounts[i].Balance += amount
+			return nil
+		}
+	}
+	return errors.New("счет не найден")
+}
+
+func (a *AccountService) Withdraw(id int64, amount int64) error {
+	if amount <= 0 {
+		return errors.New("сумма списания должна быть больше 0")
+	}
+
+	for i := range a.accounts {
+		if a.accounts[i].ID == id {
+			if a.accounts[i].Balance < amount {
+				return errors.New("недостаточно средств")
+			}
+			a.accounts[i].Balance -= amount
+			return nil
+		}
+	}
+	return errors.New("счет не найден")
+}
